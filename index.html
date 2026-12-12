@@ -242,44 +242,9 @@
     .guestbook { padding: 20px 18px; }
     .gb-form { grid-template-columns: 1fr; }
     .gb-send { width: 100%; }
-    .mats-grid { grid-template-columns: 1fr; }
-    .mats-note { display: none; }
   }
 
   .gb-captcha { display: flex; justify-content: center; margin-top: 12px; }
-
-  /* ---------- 素材下载 ---------- */
-  .mats { margin-top: 34px; }
-  .mats-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
-  .mats-title { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
-  .mats-title .tick { width: 3px; height: 12px; border-radius: 2px; background: var(--blue); }
-  .mats-note { font-size: 12.5px; color: var(--muted); letter-spacing: 0.02em; }
-  .mats-note b { color: var(--blue); font-weight: 650; }
-  .mats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .mats-tips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-  .mats-tip { font-size: 12px; color: var(--muted); background: rgba(77,107,254,0.06); border: 1px dashed rgba(77,107,254,0.3); border-radius: 999px; padding: 6px 12px; letter-spacing: 0.02em; }
-  .mats-tip b { color: var(--blue); font-weight: 650; }
-  .mat-card {
-    position: relative; display: block; text-decoration: none; overflow: hidden;
-    background: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.88);
-    border-radius: 20px; backdrop-filter: blur(22px) saturate(160%);
-    -webkit-backdrop-filter: blur(22px) saturate(160%);
-    box-shadow: 0 18px 44px -28px rgba(45,80,170,0.34);
-    transition: transform 0.28s cubic-bezier(0.22,1,0.36,1), box-shadow 0.28s ease;
-  }
-  .mat-card:hover { transform: translateY(-4px); box-shadow: 0 26px 56px -26px rgba(45,80,170,0.4); }
-  .mat-cover {
-    height: 128px; background-size: cover; background-position: center; background-color: #dfe7f6;
-    border-bottom: 1px solid rgba(255,255,255,0.7);
-  }
-  .mat-info { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 14px 16px 6px; }
-  .mat-name { font-size: 15.5px; font-weight: 650; color: var(--ink); letter-spacing: -0.01em; }
-  .mat-size { font-size: 12.5px; font-weight: 650; color: var(--blue); background: rgba(77,107,254,0.08); border: 1px solid rgba(77,107,254,0.18); border-radius: 999px; padding: 4px 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .mat-foot { display: flex; align-items: center; justify-content: space-between; padding: 4px 16px 15px; }
-  .mat-sub { font-size: 12px; color: var(--faint); }
-  .mat-go { font-size: 13px; font-weight: 650; color: var(--blue); }
-  .mat-go::after { content: " →"; transition: margin-left 0.2s ease; }
-  .mat-card:hover .mat-go::after { margin-left: 5px; }
 
   footer { text-align: center; padding: 46px 0 54px; font-size: 13px; color: var(--faint); letter-spacing: 0.05em; }
   footer .blue { color: var(--blue); }
@@ -387,30 +352,6 @@
       </div>
     </section>
     <div class="tb-note" id="syncDetail">正在请求 NowAPI 北京时间校准接口…</div>
-
-    <section class="mats">
-      <div class="mats-head">
-        <div class="mats-title"><span class="tick"></span>素材下载 · 资源分享</div>
-        <div class="mats-note">123 云盘 · 新用户即送 <b>2TB 免费存储空间</b></div>
-      </div>
-      <div class="mats-grid">
-      <a class="mat-card" href="https://1858374084.share.123pan.cn/123pan/CjW7vd-wPbKA" target="_blank" rel="noopener noreferrer">
-        <div class="mat-cover" style="background-image:url('https://1858374084.cdn.123clouddisk.com/1858374084/40170190')"></div>
-        <div class="mat-info"><span class="mat-name">研学素材</span><span class="mat-size">25.98 GB</span></div>
-        <div class="mat-foot"><span class="mat-sub">123 云盘 · 打包下载</span><span class="mat-go">获取</span></div>
-      </a>
-      <a class="mat-card" href="https://1858374084.share.123pan.cn/123pan/CjW7vd-gPbKA" target="_blank" rel="noopener noreferrer">
-        <div class="mat-cover" style="background-image:url('https://1858374084.cdn.123clouddisk.com/1858374084/40170189')"></div>
-        <div class="mat-info"><span class="mat-name">校运会素材</span><span class="mat-size">19.05 GB</span></div>
-        <div class="mat-foot"><span class="mat-sub">123 云盘 · 打包下载</span><span class="mat-go">获取</span></div>
-      </a>
-      </div>
-      <div class="mats-tips">
-        <span class="mats-tip">🎁 注册即送 <b>2TB</b> 免费空间</span>
-        <span class="mats-tip">⚡ 点「获取」后可 <b>一键转存</b> 到我的云盘再慢慢下载</span>
-        <span class="mats-tip">📱 手机装 123 云盘 App 也能直接播放 / 下载</span>
-      </div>
-    </section>
 
     <section class="guestbook">
       <div class="gb-head">
