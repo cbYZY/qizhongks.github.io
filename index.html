@@ -96,6 +96,16 @@
   .hero { text-align: center; padding: 50px 0 30px; }
   .announce { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: #5a6a8a; letter-spacing: 0.02em; }
   .announce .star { color: var(--blue); font-size: 11px; }
+  /* ---------- 开场大字 → 横幅 ---------- */
+  .intro { display: none; position: fixed; inset: 0; z-index: 9999; pointer-events: none; }
+  .intro.on { display: block; }
+  .intro-mask { position: absolute; inset: 0; background: rgba(244,247,253,0.55); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); transition: opacity .5s ease; }
+  .intro-pos { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .intro-word { text-align: center; white-space: nowrap; transform-origin: 50% 50%; transition: transform .72s cubic-bezier(0.22,1,0.36,1), opacity .45s ease; will-change: transform, opacity; }
+  .intro-word .big { display: block; font-family: inherit; font-size: clamp(52px, 13vw, 150px); font-weight: 800; letter-spacing: .04em; line-height: 1.1; color: #0e1a33; text-shadow: 0 12px 44px rgba(77,107,254,.2); }
+  .intro-word .small { display: block; margin-top: 14px; font-size: clamp(18px, 3vw, 30px); font-weight: 600; letter-spacing: .22em; color: var(--blue); transition: opacity .3s ease; }
+  .intro-word.to-banner .small { opacity: 0; }
+  .intro-word.done { opacity: 0; }
   .hero h1 {
     font-family: var(--serif); font-weight: 600;
     font-size: clamp(42px, 6.4vw, 64px);
@@ -277,6 +287,13 @@
 </style>
 </head>
 <body>
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-mask"></div>
+    <div class="intro-pos"><div class="intro-word" id="introWord">
+      <span class="big">第三次月考</span>
+      <span class="small">12月17–18日</span>
+    </div></div>
+  </div>
   <div class="bg">
     <div class="blob b1"></div>
     <div class="blob b2"></div>
@@ -304,7 +321,7 @@
     </header>
 
     <section class="hero">
-      <div class="announce"><span class="star">✦</span>2026 · 初三第三次月考在即 · 静心许愿</div>
+      <div class="announce"><span class="star">✦</span>2026 · 初三第三次月考 12月17–18日 · 静心许愿</div>
       <h1>静心，许愿。</h1>
       <p class="lede">敲一下木鱼，攒一分静气。</p>
     </section>
@@ -840,6 +857,32 @@
   /* ---------- 启动 ---------- */
   sync();
   requestAnimationFrame(renderLoop);
+})();
+
+  /* 开场大字：1s 后缩小归位成横幅 */
+(function(){
+  var intro = document.getElementById("intro");
+  var word = document.getElementById("introWord");
+  var banner = document.querySelector(".announce");
+  if (!intro || !word || !banner) return;
+  intro.classList.add("on");
+  banner.style.transition = "opacity .3s ease .4s";
+  banner.style.opacity = "0";
+  setTimeout(function(){
+    var wr = word.getBoundingClientRect();
+    var br = banner.getBoundingClientRect();
+    var dx = (br.left + br.width / 2) - (wr.left + wr.width / 2);
+    var dy = (br.top + br.height / 2) - (wr.top + wr.height / 2);
+    var scale = Math.min(br.width / wr.width, 0.32);
+    word.style.transform = "translate(" + dx + "px," + dy + "px) scale(" + scale + ")";
+    word.classList.add("to-banner");
+    intro.querySelector(".intro-mask").style.opacity = "0";
+    banner.style.opacity = "1";
+    setTimeout(function(){
+      word.classList.add("done");
+      intro.classList.remove("on");
+    }, 760);
+  }, 1000);
 })();
 </script>
 </body>
